@@ -2,8 +2,10 @@ services:
   - type: web
     name: ayush-kushwah-portfolio
     runtime: static
-    staticPublishPath: .
-    pullRequestPreviewsEnabled: true
+    buildCommand: echo "No build step required"
+    staticPublishPath: ./
+    previews:
+      generation: automatic
     headers:
       - path: /*
         name: X-Content-Type-Options
