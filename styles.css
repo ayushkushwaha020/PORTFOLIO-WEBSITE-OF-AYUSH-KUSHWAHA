@@ -21,7 +21,6 @@ html {
   scroll-behavior: auto;
   overflow-x: hidden;
   overflow-y: auto;
-  scroll-snap-type: y mandatory;
 }
 
 body {

@@ -48,7 +48,8 @@
 
     setCurrentSection(index);
     // Instant scroll to prevent scroll events firing mid-transition
-    window.scrollTo({ top: target.offsetTop, behavior: "auto" });
+    document.documentElement.scrollTop = target.offsetTop;
+    document.body.scrollTop = target.offsetTop;
 
     // isLoading stays true until activateField unlocks the slide
     // isNavigating stays true until the slide is fully loaded
