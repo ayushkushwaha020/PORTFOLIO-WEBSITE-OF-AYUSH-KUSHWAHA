@@ -52,12 +52,10 @@
     const delta = (index - currentIdx) * window.innerHeight;
     window.scrollBy(0, delta);
 
-    // Safety unlock: if particles fail to initialize, unlock after 1500ms
+    // Unlock after particles have initialized (500ms minimum so user sees loading state)
     setTimeout(() => {
-      if (isLoading) {
-        unlockSlide(index);
-      }
-    }, 1500);
+      unlockSlide(index);
+    }, 500);
   }
 
   function unlockSlide(index) {
@@ -607,9 +605,7 @@
       field.draw();
       if (field.pointsCount > 0) requestFieldFrame();
     }
-    // Unlock slide immediately - particles render in background
-    const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
-    unlockSlide(slideIndex);
+    // Slide unlock is handled by navigateTo's timeout; particles render in background
   }
 
   function deactivateField(canvas) {
