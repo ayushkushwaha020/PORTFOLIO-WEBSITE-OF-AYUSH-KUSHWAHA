@@ -210,13 +210,9 @@ textarea {
   height: auto;
 }
 
-.theme-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+body {
   background: var(--theme-bg, var(--paper));
-  pointer-events: none;
-  will-change: background-color;
+  transition: background-color 0.15s ease;
 }
 
 .section {
@@ -228,7 +224,11 @@ textarea {
   overflow: hidden;
   isolation: isolate;
   width: 100%;
-  background: color-mix(in srgb, var(--bg, var(--paper)) 95%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--bg, var(--paper)) 88%,
+    var(--theme-bg, var(--paper))
+  );
   color: var(--ink, var(--paper-ink));
 }
 
