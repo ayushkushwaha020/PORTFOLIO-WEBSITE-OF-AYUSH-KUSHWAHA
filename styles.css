@@ -219,6 +219,8 @@ textarea {
   overflow: hidden;
   isolation: isolate;
   width: 100%;
+  background: var(--bg, var(--paper));
+  color: var(--ink, var(--paper-ink));
 }
 
 .section-inner {
@@ -281,7 +283,7 @@ textarea {
 
 .kicker {
   margin: 0 0 1rem;
-  color: var(--paper-accent);
+  color: var(--accent, var(--paper-accent));
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -317,7 +319,7 @@ textarea {
 .summary {
   max-width: 56ch;
   margin: 0 0 1.75rem;
-  color: var(--paper-muted);
+  color: color-mix(in srgb, var(--ink, var(--paper-ink)) 80%, transparent);
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.7;
   text-wrap: pretty;
@@ -343,10 +345,10 @@ textarea {
 }
 
 .tags li {
-  border: 1px solid rgb(20 32 28 / 18%);
+  border: 1px solid color-mix(in srgb, var(--ink, var(--paper-ink)) 45%, transparent);
   border-radius: 999px;
   padding: 0.24rem 0.65rem;
-  color: var(--paper-muted);
+  color: color-mix(in srgb, var(--ink, var(--paper-ink)) 80%, transparent);
   font-size: 0.73rem;
   white-space: nowrap;
 }
@@ -363,7 +365,7 @@ textarea {
   gap: 0.35rem;
   border-bottom: 1px solid transparent;
   padding: 0.25rem 0 0.35rem;
-  color: var(--paper-accent);
+  color: var(--accent, var(--paper-accent));
   font-size: 0.9rem;
   font-weight: 750;
   text-decoration: none;
@@ -438,7 +440,7 @@ textarea {
 }
 
 .contact-list span:first-child {
-  color: var(--paper-muted);
+  color: color-mix(in srgb, var(--paper-ink) 50%, transparent);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.12em;
