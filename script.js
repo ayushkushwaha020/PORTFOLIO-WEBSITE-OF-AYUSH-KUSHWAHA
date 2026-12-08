@@ -54,7 +54,9 @@
 
     const bg1 = getComputedStyle(c1).getPropertyValue("--bg").trim() || "#f1ede3";
     const bg2 = getComputedStyle(c2).getPropertyValue("--bg").trim() || "#f1ede3";
-    root.style.setProperty("--theme-bg", interpolateRgb(bg1, bg2, progress));
+    const interpolatedBg = interpolateRgb(bg1, bg2, progress);
+    root.style.setProperty("--theme-bg", interpolatedBg);
+    document.body.style.backgroundColor = interpolatedBg;
 
     const a1 = getComputedStyle(c1).getPropertyValue("--accent").trim() || "#fff";
     const a2 = getComputedStyle(c2).getPropertyValue("--accent").trim() || "#fff";
