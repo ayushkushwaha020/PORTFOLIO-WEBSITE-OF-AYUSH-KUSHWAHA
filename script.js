@@ -43,7 +43,7 @@
     window.scrollTo({ top: sections[index].offsetTop, behavior: "smooth" });
     setTimeout(() => {
       isNavigating = false;
-    }, 800);
+    }, 350);
   }
 
   // Keyboard navigation: one slide per key press
