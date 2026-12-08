@@ -5,6 +5,7 @@
   const sections = Array.from(document.querySelectorAll(".slide"));
   const navDots = Array.from(document.querySelectorAll(".nav-dot"));
   let isNavigating = false;
+  let isLoading = false;
   let scrollTimer = null;
 
   root.classList.add("js");
@@ -37,13 +38,27 @@
   setCurrentSection(sectionIndexFromScroll());
 
   function navigateTo(index) {
-    if (index < 0 || index >= sections.length || isNavigating) return;
+    if (index < 0 || index >= sections.length || isNavigating || isLoading) return;
     isNavigating = true;
+    isLoading = true;
+
+    // Mark target slide as loading
+    const target = sections[index];
+    target.classList.add("slide-loading");
+
     setCurrentSection(index);
-    window.scrollTo({ top: sections[index].offsetTop, behavior: "smooth" });
+    window.scrollTo({ top: target.offsetTop, behavior: "smooth" });
+
+    // Unlock after smooth scroll settles; particle loading continues independently
     setTimeout(() => {
       isNavigating = false;
     }, 350);
+  }
+
+  function unlockSlide(index) {
+    const slide = sections[index];
+    if (slide) slide.classList.remove("slide-loading");
+    isLoading = false;
   }
 
   // Keyboard navigation: one slide per key press
@@ -123,12 +138,12 @@
   window.addEventListener(
     "scroll",
     function () {
-      if (isNavigating) return;
+      if (isNavigating || isLoading) return;
       clearTimeout(scrollTimer);
       scrollTimer = setTimeout(() => {
         const idx = sectionIndexFromScroll();
         if (idx !== getCurrentIndex()) {
-          setCurrentSection(idx);
+          navigateTo(idx);
         }
       }, 150);
     },
@@ -507,7 +522,6 @@
           const dx = origins[i * 3] - positions[i * 3];
           const dy = origins[i * 3 + 1] - positions[i * 3 + 1];
           const dz = origins[i * 3 + 2] - positions[i * 3 + 2];
-          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
           // Spring toward origin
           velocities[i * 3] += dx * stiffness * dt;
@@ -582,9 +596,17 @@
     if (reduceMotionQuery.matches) {
       field.reset();
       field.draw();
+      // Slide is "loaded" immediately for reduced motion
+      const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
+      unlockSlide(slideIndex);
     } else {
       field.draw();
       if (field.pointsCount > 0) requestFieldFrame();
+      // Mark slide as loaded once first frame renders
+      const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
+      setTimeout(() => {
+        unlockSlide(slideIndex);
+      }, 100);
     }
   }
 

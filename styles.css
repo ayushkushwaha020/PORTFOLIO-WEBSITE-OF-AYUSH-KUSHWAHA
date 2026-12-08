@@ -282,11 +282,34 @@ textarea {
   transition:
     transform var(--slide-duration) var(--ease-out),
     opacity var(--slide-duration) var(--ease-out);
+  /* Content stays hidden while slide is loading */
+  opacity: 0;
 }
 
 .slide:not(.section--current) .slide-content {
   transform: translateY(60px);
   opacity: 0;
+}
+
+.slide.section--current .slide-content {
+  transform: none;
+  opacity: 1;
+}
+
+/* Loading state: hide content until particles are ready */
+.slide-loading .slide-content {
+  opacity: 0 !important;
+  transform: translateY(60px) !important;
+  transition: none !important;
+}
+
+.slide-loading .particle-canvas {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.slide:not(.slide-loading) .particle-canvas {
+  opacity: 1;
 }
 
 .slide-active {
@@ -312,6 +335,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Establish containing block for absolutely positioned particles */
+  contain: layout style;
 }
 
 .particle-canvas {
@@ -322,6 +347,8 @@ textarea {
   cursor: crosshair;
   touch-action: pan-y;
   z-index: 1;
+  /* Fix particles behind content, covering full slide */
+  pointer-events: none;
 }
 
 /* ---------- Section typography ---------- */
