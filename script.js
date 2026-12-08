@@ -46,10 +46,11 @@
     const target = sections[index];
     target.classList.add("slide-loading");
 
+    const currentIdx = getCurrentIndex();
     setCurrentSection(index);
-    // Instant scroll to prevent scroll events firing mid-transition
-    document.documentElement.scrollTop = target.offsetTop;
-    document.body.scrollTop = target.offsetTop;
+    // Scroll by one viewport height per slide position
+    const delta = (index - currentIdx) * window.innerHeight;
+    window.scrollBy(0, delta);
 
     // Safety unlock: if particles fail to initialize, unlock after 1500ms
     setTimeout(() => {
