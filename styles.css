@@ -19,6 +19,7 @@
 
 html {
   scroll-behavior: auto;
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -156,8 +157,8 @@ textarea {
 
 .nav-dot {
   display: block;
-  width: 0.55rem;
-  height: 0.55rem;
+  width: 1.2rem;
+  height: 1.2rem;
   border-radius: 50%;
   background: rgb(255 255 255 / 30%);
   border: none;
@@ -237,7 +238,7 @@ textarea {
 }
 
 .slide:not(.section--current) {
-  position: absolute;
+  position: static;
   top: 0;
   left: 0;
   width: 100%;
@@ -247,6 +248,14 @@ textarea {
   pointer-events: none;
   visibility: hidden;
   z-index: 1;
+}
+
+.section--current {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
 }
 
 /* ---------- Slide animation (entrance: rise from below) ---------- */

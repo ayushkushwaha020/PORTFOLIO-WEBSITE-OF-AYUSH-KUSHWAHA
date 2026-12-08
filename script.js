@@ -5,11 +5,17 @@
   const sections = Array.from(document.querySelectorAll(".slide"));
   const navDots = Array.from(document.querySelectorAll(".nav-dot"));
   let isNavigating = false;
+  let scrollTimer = null;
 
   root.classList.add("js");
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
+  }
+
+  function sectionIndexFromScroll() {
+    const vh = window.innerHeight || 1;
+    return clamp(Math.round(window.scrollY / vh), 0, sections.length - 1);
   }
 
   function setCurrentSection(index) {
@@ -27,33 +33,14 @@
     return sections.findIndex((sec) => sec.classList.contains("section--current"));
   }
 
-  // IntersectionObserver: mark current when >50% visible (not during JS navigation)
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isNavigating) return;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-            const index = sections.indexOf(entry.target);
-            if (index !== -1) setCurrentSection(index);
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-  } else {
-    setCurrentSection(0);
-  }
+  // Set initial current section based on scroll position
+  setCurrentSection(sectionIndexFromScroll());
 
   function navigateTo(index) {
     if (index < 0 || index >= sections.length || isNavigating) return;
     isNavigating = true;
     setCurrentSection(index);
-
-    // Scroll precisely to the section top so it occupies the full viewport
     window.scrollTo({ top: sections[index].offsetTop, behavior: "smooth" });
-
     setTimeout(() => {
       isNavigating = false;
     }, 800);
@@ -120,17 +107,30 @@
       const dy = touchStartY - touchEndY;
       const dx = Math.abs(touchStartX - touchEndX);
 
-      // Only treat as vertical swipe if mostly vertical
       if (Math.abs(dy) > 40 && Math.abs(dy) > dx * 1.5) {
         const currentIndex = getCurrentIndex();
         if (dy > 0) {
-          // Swiped up -> next slide
           navigateTo(Math.min(currentIndex + 1, sections.length - 1));
         } else {
-          // Swiped down -> previous slide
           navigateTo(Math.max(currentIndex - 1, 0));
         }
       }
+    },
+    { passive: true }
+  );
+
+  // Scroll handler: update current section based on scroll position
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (isNavigating) return;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = sectionIndexFromScroll();
+        if (idx !== getCurrentIndex()) {
+          setCurrentSection(idx);
+        }
+      }, 150);
     },
     { passive: true }
   );
