@@ -643,6 +643,29 @@
     canvases.forEach((c) => activateField(c));
   }
 
+  // contentvisibilityautostatechange: pause/resume Three.js when browser skips off-screen content
+  canvases.forEach((canvas) => {
+    canvas.addEventListener("contentvisibilityautostatechange", (event) => {
+      const field = fieldMap.get(canvas);
+      if (!field) return;
+      if (event.skipped) {
+        if (field === activeField) {
+          activeField = null;
+          cancelFieldFrame();
+        }
+      } else {
+        if (reduceMotionQuery.matches) {
+          field.reset();
+          field.draw();
+        } else {
+          field.draw();
+          if (field.pointsCount > 0) requestFieldFrame();
+          activeField = field;
+        }
+      }
+    });
+  });
+
   // Resize handlers
   window.addEventListener("resize", () => {
     canvases.forEach((c) => {

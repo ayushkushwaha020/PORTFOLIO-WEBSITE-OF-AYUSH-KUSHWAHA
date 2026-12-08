@@ -9,6 +9,20 @@
     <link rel="stylesheet" href="styles.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
     <script defer src="script.js"></script>
+    <style>
+      /* Critical above-the-fold CSS */
+      html { scroll-snap-type: y mandatory; overflow-x: hidden; overflow-y: auto; scroll-behavior: auto; }
+      body { margin: 0; background: var(--paper); color: var(--paper-ink); font-family: var(--text-font); line-height: 1.6; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      .slide { height: 100vh; min-height: 100vh; width: 100%; overflow: hidden; isolation: isolate; background: var(--bg, var(--paper)); color: var(--ink, var(--paper-ink)); scroll-snap-align: start; scroll-snap-stop: always; content-visibility: auto; contain-intrinsic-size: auto none auto 90vh; }
+      .slide-content { position: relative; width: min(1120px, 92%); margin-inline: auto; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(2rem, 8vh, 6rem) var(--page-padding); text-align: center; transition: transform var(--slide-duration) var(--ease-out), opacity var(--slide-duration) var(--ease-out); }
+      .slide:not(.section--current) .slide-content { transform: translateY(60px); opacity: 0; }
+      .slide.section--current .slide-content { transform: none; opacity: 1; }
+      .brand-name { background: linear-gradient(135deg, var(--paper-accent), #8d351d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
+      .kicker { margin: 0 0 1rem; color: var(--paper-accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+      .slide h1, .slide h2 { margin: 0 0 1.25rem; font-family: var(--display-font); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; }
+      .skip-link { position: fixed; z-index: 100; top: 0.75rem; left: 0.75rem; border-radius: 0.5rem; padding: 0.7rem 1rem; background: #fff; color: #111; font-weight: 700; text-decoration: none; transform: translateY(-160%); transition: transform 180ms var(--ease-soft); }
+      .skip-link:focus { transform: translateY(0); }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
