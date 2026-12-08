@@ -6,8 +6,68 @@
   const navDots = Array.from(document.querySelectorAll(".nav-dot"));
   let isNavigating = false;
   let scrollEndTimer = null;
+  let themeRaf = null;
 
   root.classList.add("js");
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function parseRgb(color) {
+    if (!color || color === "transparent") return [0, 0, 0];
+    const div = document.createElement("div");
+    div.style.color = color;
+    document.body.appendChild(div);
+    const computed = getComputedStyle(div).color;
+    document.body.removeChild(div);
+    const m = computed.match(/\d+/g);
+    if (!m || m.length < 3) return [0, 0, 0];
+    return [Number(m[0]), Number(m[1]), Number(m[2])];
+  }
+
+  function interpolateRgb(color1, color2, t) {
+    const c1 = parseRgb(color1);
+    const c2 = parseRgb(color2);
+    return (
+      "rgb(" +
+      Math.round(c1[0] + (c2[0] - c1[0]) * t) +
+      ", " +
+      Math.round(c1[1] + (c2[1] - c1[1]) * t) +
+      ", " +
+      Math.round(c1[2] + (c2[2] - c1[2]) * t) +
+      ")"
+    );
+  }
+
+  function updateThemeColors() {
+    const vh = window.innerHeight || 1;
+    const scrollY = window.scrollY;
+    const rawIndex = scrollY / vh;
+    const sectionIndex = Math.floor(rawIndex);
+    const progress = clamp(rawIndex - sectionIndex, 0, 1);
+    const lastIndex = sections.length - 1;
+    const c1 = sections[Math.min(sectionIndex, lastIndex)];
+    const c2 = sections[Math.min(sectionIndex + 1, lastIndex)];
+
+    if (!c1 || !c2) return;
+
+    const bg1 = getComputedStyle(c1).getPropertyValue("--bg").trim() || "#f1ede3";
+    const bg2 = getComputedStyle(c2).getPropertyValue("--bg").trim() || "#f1ede3";
+    root.style.setProperty("--theme-bg", interpolateRgb(bg1, bg2, progress));
+
+    const a1 = getComputedStyle(c1).getPropertyValue("--accent").trim() || "#fff";
+    const a2 = getComputedStyle(c2).getPropertyValue("--accent").trim() || "#fff";
+    root.style.setProperty("--theme-accent", interpolateRgb(a1, a2, progress));
+  }
+
+  function scheduleThemeUpdate() {
+    if (themeRaf) return;
+    themeRaf = requestAnimationFrame(() => {
+      themeRaf = null;
+      updateThemeColors();
+    });
+  }
 
   function setCurrentSection(index) {
     sections.forEach((sec, i) => {
@@ -124,11 +184,19 @@
     }
   }
 
-  window.addEventListener("scroll", function () {
-    if (isNavigating) return;
-    clearTimeout(scrollEndTimer);
-    scrollEndTimer = setTimeout(snapToNearest, 300);
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (isNavigating) return;
+      clearTimeout(scrollEndTimer);
+      scrollEndTimer = setTimeout(snapToNearest, 300);
+      scheduleThemeUpdate();
+    },
+    { passive: true }
+  );
+
+  // Initial theme paint
+  updateThemeColors();
 
   // Current year
   var year = document.querySelector("#current-year");

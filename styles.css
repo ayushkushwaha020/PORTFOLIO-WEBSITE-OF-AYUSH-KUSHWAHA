@@ -210,6 +210,15 @@ textarea {
   height: auto;
 }
 
+.theme-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--theme-bg, var(--paper));
+  pointer-events: none;
+  will-change: background-color;
+}
+
 .section {
   position: relative;
   height: var(--section-height);
@@ -219,7 +228,7 @@ textarea {
   overflow: hidden;
   isolation: isolate;
   width: 100%;
-  background: var(--bg, var(--paper));
+  background: color-mix(in srgb, var(--bg, var(--paper)) 95%, transparent);
   color: var(--ink, var(--paper-ink));
 }
 
@@ -283,7 +292,7 @@ textarea {
 
 .kicker {
   margin: 0 0 1rem;
-  color: var(--accent, var(--paper-accent));
+  color: var(--theme-accent, var(--paper-accent));
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -348,7 +357,7 @@ textarea {
   border: 1px solid color-mix(in srgb, var(--ink, var(--paper-ink)) 45%, transparent);
   border-radius: 999px;
   padding: 0.24rem 0.65rem;
-  color: color-mix(in srgb, var(--ink, var(--paper-ink)) 80%, transparent);
+  color: color-mix(in srgb, var(--ink, var(--paper-ink)) 70%, transparent);
   font-size: 0.73rem;
   white-space: nowrap;
 }
@@ -365,7 +374,7 @@ textarea {
   gap: 0.35rem;
   border-bottom: 1px solid transparent;
   padding: 0.25rem 0 0.35rem;
-  color: var(--accent, var(--paper-accent));
+  color: var(--theme-accent, var(--paper-accent));
   font-size: 0.9rem;
   font-weight: 750;
   text-decoration: none;
