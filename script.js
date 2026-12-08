@@ -1,40 +1,136 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector("#nav-links");
+(() => {
+  "use strict";
 
-function closeMenu(restoreFocus = false) {
-  if (!menuToggle || !navLinks) return;
+  const root = document.documentElement;
+  const sections = Array.from(document.querySelectorAll(".section"));
+  const navDots = Array.from(document.querySelectorAll(".nav-dot"));
+  let isNavigating = false;
+  let scrollEndTimer = null;
 
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.textContent = "Menu";
-  navLinks.classList.remove("is-open");
+  root.classList.add("js");
 
-  if (restoreFocus) {
-    menuToggle.focus();
+  function setCurrentSection(index) {
+    sections.forEach((sec, i) => {
+      const isCurrent = i === index;
+      sec.classList.toggle("section--current", isCurrent);
+      sec.toggleAttribute("aria-current", isCurrent);
+    });
+    navDots.forEach((dot, i) => {
+      dot.toggleAttribute("aria-current", i === index);
+    });
   }
-}
 
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  function getCurrentIndex() {
+    return sections.findIndex((sec) => sec.classList.contains("section--current"));
+  }
 
-    menuToggle.setAttribute("aria-expanded", String(!isOpen));
-    menuToggle.textContent = isOpen ? "Menu" : "Close";
-    navLinks.classList.toggle("is-open", !isOpen);
-  });
+  // IntersectionObserver: mark current when >50% visible (not during JS navigation)
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (isNavigating) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+            const index = sections.indexOf(entry.target);
+            if (index !== -1) setCurrentSection(index);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  } else {
+    setCurrentSection(0);
+  }
 
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => closeMenu());
-  });
+  function navigateTo(index) {
+    if (index < 0 || index >= sections.length || isNavigating) return;
+    isNavigating = true;
+    setCurrentSection(index);
+    window.scrollTo({ top: sections[index].offsetTop, behavior: "auto" });
+    setTimeout(function () {
+      isNavigating = false;
+    }, 250);
+  }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-      closeMenu(true);
+  // Keyboard navigation: one section per key press
+  window.addEventListener("keydown", function (event) {
+    var editable =
+      event.target.tagName === "INPUT" ||
+      event.target.tagName === "TEXTAREA" ||
+      event.target.isContentEditable;
+    if (editable) return;
+
+    var currentIndex = getCurrentIndex();
+    var nextIndex = currentIndex;
+
+    if (event.key === "ArrowDown" || event.key === "PageDown") {
+      event.preventDefault();
+      nextIndex = Math.min(currentIndex + 1, sections.length - 1);
+    } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+      event.preventDefault();
+      nextIndex = Math.max(currentIndex - 1, 0);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      event.preventDefault();
+      nextIndex = sections.length - 1;
+    } else {
+      return;
+    }
+
+    if (nextIndex !== currentIndex) {
+      navigateTo(nextIndex);
     }
   });
-}
 
-const currentYear = document.querySelector("#current-year");
+  // Nav dot clicks
+  navDots.forEach(function (dot, index) {
+    dot.addEventListener("click", function (event) {
+      event.preventDefault();
+      navigateTo(index);
+    });
+  });
 
-if (currentYear) {
-  currentYear.textContent = String(new Date().getFullYear());
-}
+  // Scroll-end snap: after wheel/touch scrolling stops, snap to nearest section
+  // Only snap if meaningfully off-center (>60px) to avoid fighting small misalignments
+  function snapToNearest() {
+    var scrollY = window.scrollY;
+    var vpH = window.innerHeight;
+    var center = scrollY + vpH / 2;
+
+    var nearest = sections[0];
+    var minDist = Infinity;
+
+    sections.forEach(function (sec) {
+      var rect = sec.getBoundingClientRect();
+      var secCenter = scrollY + rect.top + rect.height / 2;
+      var dist = Math.abs(secCenter - center);
+      if (dist < minDist) {
+        minDist = dist;
+        nearest = sec;
+      }
+    });
+
+    var index = sections.indexOf(nearest);
+    if (index !== -1 && minDist > 60) {
+      isNavigating = true;
+      setCurrentSection(index);
+      window.scrollTo({ top: sections[index].offsetTop, behavior: "smooth" });
+      setTimeout(function () {
+        isNavigating = false;
+      }, 800);
+    }
+  }
+
+  window.addEventListener("scroll", function () {
+    if (isNavigating) return;
+    clearTimeout(scrollEndTimer);
+    scrollEndTimer = setTimeout(snapToNearest, 300);
+  }, { passive: true });
+
+  // Current year
+  var year = document.querySelector("#current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();

@@ -1,11 +1,9 @@
 services:
   - type: web
-    name: ayush-kushwah-portfolio
+    name: ayush-scroll-portfolio
     runtime: static
     buildCommand: echo "No build step required"
     staticPublishPath: ./
-    previews:
-      generation: automatic
     headers:
       - path: /*
         name: X-Content-Type-Options

@@ -3,291 +3,281 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio of Ayush Kushwah, a B.Tech AI &amp; ML student at Sharda University in Agra, building AI-powered tools, practical software, and interactive games.">
-    <title>Ayush Kushwah · Portfolio</title>
+    <meta name="description" content="Ayush Kushwah's scroll portfolio: AI-powered tools, practical software, and interactive browser games.">
+    <meta name="theme-color" content="#0c1210">
+    <title>Ayush Kushwah · Scroll Portfolio</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <script>
+      document.documentElement.classList.add("js");
+      window.setTimeout(function () {
+        if (!document.documentElement.classList.contains("ready")) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 2500);
+    </script>
+    <script defer src="script.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="brand" href="#home">Ayush Kushwah</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          Menu
-        </button>
-        <div class="nav-links" id="nav-links">
-          <ul>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
+    <header class="site-header" id="header">
+      <div class="header-inner">
+        <a class="brand-link" href="#top">
+          <span class="brand-name">Ayush Kushwah</span>
+        </a>
+        <nav class="nav-dots" aria-label="Section navigation">
+          <a href="#section-intro" class="nav-dot" aria-current="section" aria-label="Intro"></a>
+          <a href="#section-pr-copilot" class="nav-dot" aria-label="PR-CoPilot Agent"></a>
+          <a href="#section-dx-techies" class="nav-dot" aria-label="DX TECHIES"></a>
+          <a href="#section-studyos" class="nav-dot" aria-label="StudyOS"></a>
+          <a href="#section-overlayagent" class="nav-dot" aria-label="OverlayAgent"></a>
+          <a href="#section-timberfall" class="nav-dot" aria-label="Timberfall"></a>
+          <a href="#section-hexabastion" class="nav-dot" aria-label="Scaffold-HexaBastion"></a>
+          <a href="#section-deep-vein" class="nav-dot" aria-label="Deep Vein"></a>
+          <a href="#section-tide-salvage" class="nav-dot" aria-label="Tide &amp; Salvage"></a>
+          <a href="#section-every-last-grain" class="nav-dot" aria-label="Every Last Grain"></a>
+          <a href="#section-rift" class="nav-dot" aria-label="RIFT"></a>
+          <a href="#section-contact" class="nav-dot" aria-label="Contact"></a>
+        </nav>
+        <a class="contact-link" href="#section-contact">Contact <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
 
-    <main id="main">
-      <section class="hero section" id="home" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">B.Tech AI &amp; ML · Sharda University, Agra</p>
-          <h1 id="hero-title">Hi, I’m Ayush Kushwah.</h1>
-          <p class="lead">
-            I build AI-powered tools, interactive experiences, practical software, and browser games.
-            Explore a selection of my websites, projects, and games.
-          </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">View selected work</a>
-            <a class="button button-secondary" href="https://github.com/ayushkushwaha020" target="_blank" rel="noreferrer">View GitHub</a>
+    <main id="main" class="scroll-portfolio" tabindex="-1">
+      <section id="section-intro" class="section section--current" data-index="0" aria-labelledby="intro-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">B.Tech AI &amp; ML · Sharda University, Agra</p>
+            <h1 id="intro-title">
+              <strong class="brand-name">Ayush Kushwah</strong>
+            </h1>
+            <p class="lead">
+              <span class="emphasis">Intelligent Tools</span> ·
+              <span class="emphasis">Playable World</span>
+            </p>
+            <a href="#section-pr-copilot" class="button next-section">
+              Explore projects <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-card">
-            <span class="visual-dot"></span>
-            <span class="visual-dot"></span>
-            <span class="visual-dot"></span>
-            <div class="visual-content">
-              <span class="visual-label">What I build</span>
-              <strong>AI-powered tools &amp; interactive worlds</strong>
-              <span class="visual-line visual-line-long"></span>
-              <span class="visual-line"></span>
+      </section>
+
+      <section id="section-pr-copilot" class="section project-section" data-index="1" aria-labelledby="pr-copilot-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">01 / 12 · AI &amp; Developer Tools</p>
+            <h2 id="pr-copilot-title">PR-CoPilot Agent</h2>
+            <p class="summary">
+              AI-assisted pull-request review exploring smarter developer workflows: repository retrieval, parallel review agents, structured findings, and GitHub automation.
+            </p>
+            <ul class="tags">
+              <li>Python</li><li>FastAPI</li><li>GitHub</li><li>LlamaIndex</li><li>LangChain</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/PR-CoPilot-Agent" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a href="https://ayu-pr-pbl.onrender.com/ui/" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section work" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p class="section-kicker">Selected work</p>
-          <h2 id="work-title">AI, practical software &amp; interactive games.</h2>
-          <p>Ten repositories spanning AI-assisted workflows, web applications, and browser games. Source code is linked for every project; live demos are included when listed.</p>
-        </div>
-
-        <div class="project-tracks">
-          <div class="project-track" aria-labelledby="software-track-title">
-            <h3 class="track-heading" id="software-track-title">AI &amp; practical software <span>4 projects</span></h3>
-            <div class="projects-grid">
-              <article class="project-card">
-                <div class="project-preview preview-one" aria-hidden="true"><span>01</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">AI &amp; Developer Tools</p>
-                  <h4>PR-CoPilot Agent</h4>
-                  <p>An AI-assisted pull-request review tool exploring smarter developer workflows, repository retrieval, parallel review agents, structured findings, and GitHub automation.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Python</li><li>FastAPI</li><li>GitHub</li><li>LlamaIndex</li><li>LangChain</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/PR-CoPilot-Agent" target="_blank" rel="noreferrer">View source</a>
-                    <a class="project-link" href="https://ayu-pr-pbl.onrender.com/ui/" target="_blank" rel="noreferrer">Open live demo</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-two" aria-hidden="true"><span>02</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">AI Crowd Monitoring</p>
-                  <h4>DX TECHIES</h4>
-                  <p>A computer-vision prototype for crowd monitoring using surveillance or drone-based inputs, person detection, and crowd-awareness features. Submitted as Smart India Hackathon idea SIH26187.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>TensorFlow.js</li><li>COCO-SSD</li><li>Computer Vision</li><li>HTML</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/DX_TECHIES" target="_blank" rel="noreferrer">View source</a>
-                    <a class="project-link" href="https://ayushkushwaha020.github.io/DX_TECHIES/" target="_blank" rel="noreferrer">Open live demo</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-three" aria-hidden="true"><span>03</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">Student Productivity</p>
-                  <h4>StudyOS</h4>
-                  <p>A responsive AI study-assistant dashboard with tasks, local persistence, a focus timer, subject progress, optional AI tutoring, and optional Supabase cloud-sync foundations.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/study-assistant" target="_blank" rel="noreferrer">View source</a>
-                    <a class="project-link" href="https://study-assistant-vert-gamma.vercel.app" target="_blank" rel="noreferrer">Open live demo</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-one" aria-hidden="true"><span>04</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">Screen-Aware AI Agent</p>
-                  <h4>OverlayAgent</h4>
-                  <p>A browser overlay that combines screenshots and DOM context to plan natural-language web tasks, ask for confirmation, and execute selected actions. Repository name: <em>Web-companion</em>.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Chrome Extension</li><li>React</li><li>FastAPI</li><li>AI</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/Web-companion" target="_blank" rel="noreferrer">View source</a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="project-track" aria-labelledby="games-track-title">
-            <h3 class="track-heading" id="games-track-title">Games &amp; interactive worlds <span>6 projects</span></h3>
-            <div class="projects-grid">
-              <article class="project-card">
-                <div class="project-preview preview-two" aria-hidden="true"><span>05</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">3D Browser Game</p>
-                  <h4>Timberfall</h4>
-                  <p>A 3D lumberjack game combining domino tree-felling, log hauling, river log-driving, sawmill upgrades, contracts, skills, relics, characters, and tools.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/Timberfall" target="_blank" rel="noreferrer">View source</a>
-                    <a class="project-link" href="https://timberfall.onrender.com/" target="_blank" rel="noreferrer">Play live</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-three" aria-hidden="true"><span>06</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">Roguelite Tower Defense</p>
-                  <h4>Scaffold-HexaBastion</h4>
-                  <p>A 3D blocky roguelite hex-tile tower-defense game. Build your island and enemy roads, place upgradeable turrets, choose relics, and face periodic bosses.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/Scaffold-HexaBastion" target="_blank" rel="noreferrer">View source</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-one" aria-hidden="true"><span>07</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">3D Mining Adventure</p>
-                  <h4>Deep Vein</h4>
-                  <p>A Minecraft-style voxel quarry-mining game with chain blasting, hazards, rare ores, an adaptive AI director, an optional AI miner, upgrades, and cavern progression.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Three.js</li><li>React</li><li>TypeScript</li><li>GLSL</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/Deep-Vein" target="_blank" rel="noreferrer">View source</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-two" aria-hidden="true"><span>08</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">3D Ocean Adventure</p>
-                  <h4>Tide &amp; Salvage</h4>
-                  <p>An ocean-skimming and coral-reef restoration game with salvage, hazards, vessel upgrades, progression, reef restoration, desktop controls, and responsive mobile controls.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/Tide-and-salvage" target="_blank" rel="noreferrer">View source</a>
-                    <a class="project-link" href="https://tide-and-salvage.onrender.com/" target="_blank" rel="noreferrer">Play live</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-three" aria-hidden="true"><span>09</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">Farming Simulation</p>
-                  <h4>Every Last Grain</h4>
-                  <p>A 3D cornfield harvesting and farm-progression game with twenty levels, rare crops, combos, orders, tool upgrades, hidden relics, desktop play, and mobile controls. Repository: <em>CROP-harvester-simulator</em>.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/CROP-harvester-simulator" target="_blank" rel="noreferrer">View source</a>
-                    <a class="project-link" href="https://crop-harvester-simulator.onrender.com/" target="_blank" rel="noreferrer">Play live</a>
-                  </div>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <div class="project-preview preview-one" aria-hidden="true"><span>10</span></div>
-                <div class="project-card-body">
-                  <p class="project-type">Blocky Browser Worlds</p>
-                  <h4>RIFT</h4>
-                  <p>A games hub featuring Timberfall, Tide &amp; Salvage, and Every Last Grain, plus animated biome previews, an interactive studio pass, and tools for editing and exporting game cards. Repository: <em>AYU.GAMES</em>.</p>
-                  <ul class="tag-list" aria-label="Technologies or tools used">
-                    <li>React</li><li>TypeScript</li><li>HTML5 Canvas</li><li>localStorage</li>
-                  </ul>
-                  <div class="project-links">
-                    <a class="project-link" href="https://github.com/ayushkushwaha020/AYU.GAMES" target="_blank" rel="noreferrer">View source</a>
-                  </div>
-                </div>
-              </article>
+      <section id="section-dx-techies" class="section project-section" data-index="2" aria-labelledby="dx-techies-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">02 / 12 · AI Crowd Monitoring</p>
+            <h2 id="dx-techies-title">DX TECHIES</h2>
+            <p class="summary">
+              Computer-vision prototype for crowd monitoring using surveillance or drone-based inputs, person detection, and crowd-awareness features. Smart India Hackathon idea SIH26187.
+            </p>
+            <ul class="tags">
+              <li>TensorFlow.js</li><li>COCO-SSD</li><li>Computer Vision</li><li>HTML</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/DX_TECHIES" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a href="https://ayushkushwaha020.github.io/DX_TECHIES/" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section about" id="about" aria-labelledby="about-title">
-        <div class="section-heading">
-          <p class="section-kicker">About</p>
-          <h2 id="about-title">Building useful software, intelligent tools &amp; interactive worlds.</h2>
-        </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <p>
-              I’m a B.Tech student specializing in Artificial Intelligence and Machine Learning
-              at Sharda University in Agra. I learn by building and improving real projects.
+      <section id="section-studyos" class="section project-section" data-index="3" aria-labelledby="studyos-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">03 / 12 · Student Productivity</p>
+            <h2 id="studyos-title">StudyOS</h2>
+            <p class="summary">
+              Responsive AI study-assistant dashboard with tasks, local persistence, a focus timer, subject progress, optional AI tutoring, and Supabase cloud-sync foundations.
             </p>
-            <p>
-              I explore applied AI/ML, computer vision, developer tools, and interactive software.
-              I build prototypes, APIs, web applications, automation workflows, and browser games.
-            </p>
-            <p class="approach">
-              <strong>My approach:</strong> understand the problem, ship a useful first version, then refine it with feedback.
-            </p>
-            <h3 class="subsection-title">Recognition</h3>
-            <ul class="recognition-list">
-              <li><strong>Runner-up</strong><span>BAD: Build After Dark Hackathon</span></li>
-              <li><strong>Poster Presentation Award</strong><span>ICAIDISS 2026</span></li>
+            <ul class="tags">
+              <li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li>
             </ul>
-          </div>
-          <div class="skills-panel">
-            <h3>Skills &amp; tools</h3>
-            <h4>Languages</h4>
-            <ul class="skills-list compact-list">
-              <li>Python</li><li>Java</li><li>C</li><li>C++</li><li>JavaScript</li><li>TypeScript</li>
-            </ul>
-            <h4>AI / Machine Learning</h4>
-            <ul class="skills-list compact-list">
-              <li>TensorFlow</li><li>PyTorch</li><li>OpenCV</li><li>scikit-learn</li>
-            </ul>
-            <h4>Web &amp; Backend</h4>
-            <ul class="skills-list compact-list">
-              <li>HTML</li><li>CSS</li><li>React</li><li>Node.js</li><li>Express</li><li>Flask</li><li>FastAPI</li>
-            </ul>
-            <h4>Data &amp; Tools</h4>
-            <ul class="skills-list compact-list">
-              <li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Docker</li><li>Git</li><li>GitHub</li><li>Linux</li><li>Figma</li>
-            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/study-assistant" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a href="https://study-assistant-vert-gamma.vercel.app" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
-        <div class="contact-card">
-          <p class="section-kicker">Contact</p>
-          <h2 id="contact-title">Let’s make something useful.</h2>
-          <p>Open to thoughtful feedback, project collaboration, and opportunities to build useful software.</p>
-          <div class="contact-actions">
-            <a class="button button-primary" href="mailto:ayushkush880@gmail.com">Email me</a>
-            <a class="button button-secondary" href="https://www.linkedin.com/in/ayush-kushwaha-08aa58387/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a class="button button-secondary" href="https://github.com/ayushkushwaha020" target="_blank" rel="noreferrer">View GitHub</a>
-            <a class="button button-secondary" href="https://www.instagram.com/4f52/" target="_blank" rel="noreferrer">Instagram</a>
+      <section id="section-overlayagent" class="section project-section" data-index="4" aria-labelledby="overlayagent-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">04 / 12 · Screen-Aware AI Agent</p>
+            <h2 id="overlayagent-title">OverlayAgent</h2>
+            <p class="summary">
+              Browser overlay combining screenshots and DOM context to plan natural-language web tasks, confirm before acting, and execute selected actions. Repository: Web-companion.
+            </p>
+            <ul class="tags">
+              <li>Chrome Extension</li><li>React</li><li>FastAPI</li><li>AI</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/Web-companion" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-timberfall" class="section project-section" data-index="5" aria-labelledby="timberfall-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">05 / 12 · 3D Browser Game</p>
+            <h2 id="timberfall-title">Timberfall</h2>
+            <p class="summary">
+              3D lumberjack game with domino tree-felling, log hauling, river log-driving, sawmill upgrades, contracts, skills, relics, characters, and tools.
+            </p>
+            <ul class="tags">
+              <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/Timberfall" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a href="https://timberfall.onrender.com/" target="_blank" rel="noreferrer">Play live <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-hexabastion" class="section project-section" data-index="6" aria-labelledby="hexabastion-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">06 / 12 · Roguelite Tower Defense</p>
+            <h2 id="hexabastion-title">Scaffold-HexaBastion</h2>
+            <p class="summary">
+              3D blocky roguelite hex-tile tower-defense game. Build your island and enemy roads, place upgradeable turrets, choose relics, and face periodic bosses.
+            </p>
+            <ul class="tags">
+              <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/Scaffold-HexaBastion" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-deep-vein" class="section project-section" data-index="7" aria-labelledby="deep-vein-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">07 / 12 · 3D Mining Adventure</p>
+            <h2 id="deep-vein-title">Deep Vein</h2>
+            <p class="summary">
+              Minecraft-style voxel quarry-mining game with chain blasting, hazards, rare ores, an adaptive AI director, an optional AI miner, upgrades, and cavern progression.
+            </p>
+            <ul class="tags">
+              <li>Three.js</li><li>React</li><li>TypeScript</li><li>GLSL</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/Deep-Vein" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-tide-salvage" class="section project-section" data-index="8" aria-labelledby="tide-salvage-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">08 / 12 · 3D Ocean Adventure</p>
+            <h2 id="tide-salvage-title">Tide &amp; Salvage</h2>
+            <p class="summary">
+              Ocean-skimming and coral-reef restoration game with salvage, hazards, vessel upgrades, reef restoration, recycling dock, lighthouse, maritime contracts, and desktop/mobile controls.
+            </p>
+            <ul class="tags">
+              <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/Tide-and-salvage" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a href="https://tide-and-salvage.onrender.com/" target="_blank" rel="noreferrer">Play live <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-every-last-grain" class="section project-section" data-index="9" aria-labelledby="every-last-grain-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">09 / 12 · Farming Simulation</p>
+            <h2 id="every-last-grain-title">Every Last Grain</h2>
+            <p class="summary">
+              3D cornfield harvesting and farm-progression game with twenty levels, rare crops, combos, grain orders, tool upgrades, hidden relics, desktop play, and mobile controls. Repository: CROP-harvester-simulator.
+            </p>
+            <ul class="tags">
+              <li>Three.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/CROP-harvester-simulator" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a href="https://crop-harvester-simulator.onrender.com/" target="_blank" rel="noreferrer">Play live <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-rift" class="section project-section" data-index="10" aria-labelledby="rift-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">10 / 12 · Blocky Browser Worlds</p>
+            <h2 id="rift-title">RIFT</h2>
+            <p class="summary">
+              Games hub featuring Timberfall, Tide &amp; Salvage, and Every Last Grain, plus animated biome previews, an interactive studio pass, and tools for editing and exporting game cards. Repository: AYU.GAMES.
+            </p>
+            <ul class="tags">
+              <li>React</li><li>TypeScript</li><li>HTML5 Canvas</li><li>localStorage</li>
+            </ul>
+            <div class="section-links">
+              <a href="https://github.com/ayushkushwaha020/AYU.GAMES" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-contact" class="section contact-section" data-index="11" aria-labelledby="contact-title">
+        <div class="section-inner">
+          <div class="section-content rise">
+            <p class="kicker">11 / 12 · Contact</p>
+            <h2 id="contact-title">Have a project in mind?</h2>
+            <p class="summary">
+              Open to thoughtful feedback, collaboration, and opportunities to build useful software.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <a href="mailto:ayushkush880@gmail.com">
+                  <span>Email</span><strong>ayushkush880@gmail.com</strong><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ayushkushwaha020" target="_blank" rel="noreferrer">
+                  <span>GitHub</span><strong>ayushkushwaha020</strong><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/ayush-kushwaha-08aa58387/" target="_blank" rel="noreferrer">
+                  <span>LinkedIn</span><strong>Ayush Kushwaha</strong><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/4f52/" target="_blank" rel="noreferrer">
+                  <span>Instagram</span><strong>@4f52</strong><span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -295,7 +285,8 @@
 
     <footer class="site-footer">
       <p>© <span id="current-year">2026</span> Ayush Kushwah</p>
-      <a href="#home">Back to top</a>
+      <p>Built in Agra, India</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
 </html>
