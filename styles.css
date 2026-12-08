@@ -157,12 +157,12 @@ textarea {
 
 .nav-dot {
   display: block;
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 50%;
   background: rgb(255 255 255 / 30%);
   border: none;
-  padding: 0;
+  padding: 0.25rem;
   margin: 0;
   cursor: pointer;
   transition: background-color 200ms ease, transform 200ms ease;
