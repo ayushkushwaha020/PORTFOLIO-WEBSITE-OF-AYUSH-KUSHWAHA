@@ -227,7 +227,7 @@ textarea {
   left: 0;
   right: 0;
   height: var(--transition-band-height);
-  background: linear-gradient(to bottom, var(--bg, #000000), #ffffff);
+  background: linear-gradient(to bottom, #10b981, #ffffff);
   content: "";
   pointer-events: none;
 }
