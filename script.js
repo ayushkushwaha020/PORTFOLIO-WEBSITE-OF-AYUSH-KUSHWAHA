@@ -47,18 +47,18 @@
     target.classList.add("slide-loading");
 
     setCurrentSection(index);
-    window.scrollTo({ top: target.offsetTop, behavior: "smooth" });
+    // Instant scroll to prevent scroll events firing mid-transition
+    window.scrollTo({ top: target.offsetTop, behavior: "auto" });
 
-    // Unlock after smooth scroll settles; particle loading continues independently
-    setTimeout(() => {
-      isNavigating = false;
-    }, 350);
+    // isLoading stays true until activateField unlocks the slide
+    // isNavigating stays true until the slide is fully loaded
   }
 
   function unlockSlide(index) {
     const slide = sections[index];
     if (slide) slide.classList.remove("slide-loading");
     isLoading = false;
+    isNavigating = false;
   }
 
   // Keyboard navigation: one slide per key press
