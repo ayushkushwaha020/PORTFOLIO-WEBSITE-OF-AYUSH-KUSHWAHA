@@ -51,8 +51,12 @@
     document.documentElement.scrollTop = target.offsetTop;
     document.body.scrollTop = target.offsetTop;
 
-    // isLoading stays true until activateField unlocks the slide
-    // isNavigating stays true until the slide is fully loaded
+    // Safety unlock: if particles fail to initialize, unlock after 1500ms
+    setTimeout(() => {
+      if (isLoading) {
+        unlockSlide(index);
+      }
+    }, 1500);
   }
 
   function unlockSlide(index) {
@@ -598,18 +602,13 @@
     if (reduceMotionQuery.matches) {
       field.reset();
       field.draw();
-      // Slide is "loaded" immediately for reduced motion
-      const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
-      unlockSlide(slideIndex);
     } else {
       field.draw();
       if (field.pointsCount > 0) requestFieldFrame();
-      // Mark slide as loaded once particles have initialized (minimum 500ms so user sees loading state)
-      const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
-      setTimeout(() => {
-        unlockSlide(slideIndex);
-      }, 500);
     }
+    // Unlock slide immediately - particles render in background
+    const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
+    unlockSlide(slideIndex);
   }
 
   function deactivateField(canvas) {
