@@ -593,6 +593,7 @@
     const field = getField(canvas);
     activeField = field;
     field.setReduced(reduceMotionQuery.matches);
+    field.resize(); // Ensure canvas is properly sized when activated
     if (reduceMotionQuery.matches) {
       field.reset();
       field.draw();
@@ -602,11 +603,11 @@
     } else {
       field.draw();
       if (field.pointsCount > 0) requestFieldFrame();
-      // Mark slide as loaded once first frame renders
+      // Mark slide as loaded once particles have initialized (minimum 500ms so user sees loading state)
       const slideIndex = parseInt(canvas.closest(".slide").dataset.index, 10);
       setTimeout(() => {
         unlockSlide(slideIndex);
-      }, 100);
+      }, 500);
     }
   }
 
