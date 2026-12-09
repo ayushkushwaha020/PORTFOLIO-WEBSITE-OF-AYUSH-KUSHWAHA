@@ -2,8 +2,6 @@
   --paper: #f1ede3;
   --paper-ink: #14201c;
   --paper-accent: #a83e22;
-  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
   --slide-duration: 0.8s;
   --transition-band-height: 4rem;
   --display-font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -231,6 +229,11 @@ textarea {
   contain: layout style;
 }
 
+.slide-content {
+  position: relative;
+  z-index: 2;
+}
+
 .particle-canvas {
   position: absolute;
   inset: 0;
@@ -239,7 +242,7 @@ textarea {
   cursor: crosshair;
   touch-action: pan-y;
   z-index: 1;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 /* Green-to-white transition band at bottom of each slide */
@@ -255,7 +258,7 @@ textarea {
   pointer-events: none;
 }
 
-/* ---------- Slide animation ---------- */
+/* ---------- Slide content animation ---------- */
 
 .slide-content {
   position: relative;

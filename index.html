@@ -3,26 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Ayush Kushwah's slide portfolio: AI-powered tools, practical software, and interactive browser games.">
+    <meta name="description" content="Ayush Kushwah's scroll portfolio: AI-powered tools, practical software, and interactive browser games.">
     <meta name="theme-color" content="#0c1210">
     <title>Ayush Kushwah · Slide Portfolio</title>
     <link rel="stylesheet" href="styles.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
     <script defer src="script.js"></script>
-    <style>
-      /* Critical above-the-fold CSS */
-      html { scroll-snap-type: y mandatory; overflow-x: hidden; overflow-y: auto; scroll-behavior: auto; }
-      body { margin: 0; background: var(--paper); color: var(--paper-ink); font-family: var(--text-font); line-height: 1.6; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-      .slide { height: 100vh; min-height: 100vh; width: 100%; overflow: hidden; isolation: isolate; background: var(--bg, var(--paper)); color: var(--ink, var(--paper-ink)); scroll-snap-align: start; scroll-snap-stop: always; content-visibility: auto; contain-intrinsic-size: auto none auto 90vh; }
-      .slide-content { position: relative; width: min(1120px, 92%); margin-inline: auto; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: clamp(2rem, 8vh, 6rem) var(--page-padding); text-align: center; transition: transform var(--slide-duration) var(--ease-out), opacity var(--slide-duration) var(--ease-out); }
-      .slide:not(.section--current) .slide-content { transform: translateY(60px); opacity: 0; }
-      .slide.section--current .slide-content { transform: none; opacity: 1; }
-      .brand-name { background: linear-gradient(135deg, var(--paper-accent), #8d351d); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: transparent; }
-      .kicker { margin: 0 0 1rem; color: var(--paper-accent); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-      .slide h1, .slide h2 { margin: 0 0 1.25rem; font-family: var(--display-font); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; }
-      .skip-link { position: fixed; z-index: 100; top: 0.75rem; left: 0.75rem; border-radius: 0.5rem; padding: 0.7rem 1rem; background: #fff; color: #111; font-weight: 700; text-decoration: none; transform: translateY(-160%); transition: transform 180ms var(--ease-soft); }
-      .skip-link:focus { transform: translateY(0); }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -43,6 +29,7 @@
           <a href="#section-deep-vein" class="nav-dot" aria-label="Deep Vein"></a>
           <a href="#section-tide-salvage" class="nav-dot" aria-label="Tide &amp; Salvage"></a>
           <a href="#section-every-last-grain" class="nav-dot" aria-label="Every Last Grain"></a>
+          <a href="#section-rift" class="nav-dot" aria-label="RIFT"></a>
           <a href="#section-contact" class="nav-dot" aria-label="Contact"></a>
         </nav>
         <a class="contact-link" href="#section-contact">Contact <span aria-hidden="true">↗</span></a>
@@ -64,8 +51,8 @@
             <a href="#section-pr-copilot" class="button next-section">
               Explore projects <span aria-hidden="true">↓</span>
             </a>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -84,8 +71,8 @@
               <a href="https://github.com/ayushkushwaha020/PR-CoPilot-Agent" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
               <a href="https://ayu-pr-pbl.onrender.com/ui/" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -104,8 +91,8 @@
               <a href="https://github.com/ayushkushwaha020/DX_TECHIES" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
               <a href="https://ayushkushwaha020.github.io/DX_TECHIES/" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -124,8 +111,8 @@
               <a href="https://github.com/ayushkushwaha020/study-assistant" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
               <a href="https://study-assistant-vert-gamma.vercel.app" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -143,8 +130,8 @@
             <div class="section-links">
               <a href="https://github.com/ayushkushwaha020/Web-companion" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -163,8 +150,8 @@
               <a href="https://github.com/ayushkushwaha020/Timberfall" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
               <a href="https://timberfall.onrender.com/" target="_blank" rel="noreferrer">Play live <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -182,8 +169,8 @@
             <div class="section-links">
               <a href="https://github.com/ayushkushwaha020/Scaffold-HexaBastion" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -201,8 +188,8 @@
             <div class="section-links">
               <a href="https://github.com/ayushkushwaha020/Deep-Vein" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -221,8 +208,8 @@
               <a href="https://github.com/ayushkushwaha020/Tide-and-salvage" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
               <a href="https://tide-and-salvage.onrender.com/" target="_blank" rel="noreferrer">Play live <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -241,8 +228,8 @@
               <a href="https://github.com/ayushkushwaha020/CROP-harvester-simulator" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
               <a href="https://crop-harvester-simulator.onrender.com/" target="_blank" rel="noreferrer">Play live <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -260,8 +247,8 @@
             <div class="section-links">
               <a href="https://github.com/ayushkushwaha020/AYU.GAMES" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
             </div>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
 
@@ -295,8 +282,8 @@
                 </a>
               </li>
             </ul>
-            <canvas class="particle-canvas" aria-hidden="true"></canvas>
           </div>
+          <canvas class="particle-canvas" aria-hidden="true"></canvas>
         </div>
       </section>
     </main>

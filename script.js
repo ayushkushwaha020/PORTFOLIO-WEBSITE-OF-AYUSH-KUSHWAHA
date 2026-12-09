@@ -7,8 +7,10 @@
 
   root.classList.add("js");
 
+  // ---------- Slide navigation ----------
+
   function clamp(value, min, max) {
-    return Math.min(max, Math.min(min, max));
+    return Math.min(max, Math.max(min, value));
   }
 
   function sectionIndexFromScroll() {
@@ -31,20 +33,13 @@
     return sections.findIndex((sec) => sec.classList.contains("section--current"));
   }
 
-  // Set initial current section based on scroll position
   setCurrentSection(sectionIndexFromScroll());
 
-  // Update current section on scroll
-  let scrollTimer = null;
   window.addEventListener("scroll", function () {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      const idx = sectionIndexFromScroll();
-      setCurrentSection(idx);
-    }, 100);
+    const idx = sectionIndexFromScroll();
+    setCurrentSection(idx);
   }, { passive: true });
 
-  // Keyboard navigation: one slide per key press
   window.addEventListener("keydown", function (event) {
     const editable =
       event.target.tagName === "INPUT" ||
@@ -76,7 +71,6 @@
     }
   });
 
-  // Nav dot clicks
   navDots.forEach(function (dot, index) {
     dot.addEventListener("click", function (event) {
       event.preventDefault();
@@ -84,7 +78,7 @@
     });
   });
 
-  // Touch swipe support
+  // Touch swipe
   let touchStartY = 0;
   let touchStartX = 0;
 
@@ -119,13 +113,10 @@
     { passive: true }
   );
 
-  // Current year
   const year = document.querySelector("#current-year");
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // ============================================================
-  // 3D Particle System (Three.js) - one per slide
-  // ============================================================
+  // ---------- 3D Particle System ----------
 
   const canvases = Array.from(document.querySelectorAll(".particle-canvas"));
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -135,7 +126,7 @@
   let rafId = 0;
 
   const silhouetteGenerators = {
-    0: () => { // Intro: AK monogram circle
+    0: () => { // Intro: AK circle
       const pts = [];
       for (let i = 0; i < 1200; i++) {
         const t = (i / 1200) * Math.PI * 2;
@@ -144,7 +135,7 @@
       }
       return pts;
     },
-    1: () => { // PR-CoPilot
+    1: () => { // PR-CoPilot: bracket
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
@@ -154,7 +145,7 @@
       }
       return pts;
     },
-    2: () => { // DX TECHIES
+    2: () => { // DX TECHIES: person + box
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
@@ -475,12 +466,10 @@
     canvases.forEach((c) => activateField(c));
   }
 
-  // Resize handlers
   window.addEventListener("resize", () => {
     canvases.forEach((c) => { const f = fieldMap.get(c); if (f) f.resize(); });
   });
 
-  // Reduced motion handler
   reduceMotionQuery.addEventListener("change", (e) => {
     canvases.forEach((c) => {
       const f = fieldMap.get(c);
