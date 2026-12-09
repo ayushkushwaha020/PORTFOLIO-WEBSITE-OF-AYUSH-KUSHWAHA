@@ -67,6 +67,7 @@
     }
 
     if (nextIndex !== currentIndex) {
+      setCurrentSection(nextIndex);
       sections[nextIndex].scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
@@ -74,6 +75,7 @@
   navDots.forEach(function (dot, index) {
     dot.addEventListener("click", function (event) {
       event.preventDefault();
+      setCurrentSection(index);
       sections[index].scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
@@ -103,10 +105,16 @@
         const currentIndex = getCurrentIndex();
         if (dy > 0) {
           const next = Math.min(currentIndex + 1, sections.length - 1);
-          if (next !== currentIndex) sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
+          if (next !== currentIndex) {
+            setCurrentSection(next);
+            sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         } else {
           const next = Math.max(currentIndex - 1, 0);
-          if (next !== currentIndex) sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
+          if (next !== currentIndex) {
+            setCurrentSection(next);
+            sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         }
       }
     },
