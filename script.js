@@ -4,14 +4,11 @@
   const root = document.documentElement;
   const sections = Array.from(document.querySelectorAll(".slide"));
   const navDots = Array.from(document.querySelectorAll(".nav-dot"));
-  let isNavigating = false;
-  let isLoading = false;
-  let scrollTimer = null;
 
   root.classList.add("js");
 
   function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
+    return Math.min(max, Math.min(min, max));
   }
 
   function sectionIndexFromScroll() {
@@ -37,33 +34,15 @@
   // Set initial current section based on scroll position
   setCurrentSection(sectionIndexFromScroll());
 
-  function navigateTo(index) {
-    if (index < 0 || index >= sections.length || isNavigating || isLoading) return;
-    isNavigating = true;
-    isLoading = true;
-
-    // Mark target slide as loading
-    const target = sections[index];
-    target.classList.add("slide-loading");
-
-    const currentIdx = getCurrentIndex();
-    setCurrentSection(index);
-    // Scroll by one viewport height per slide position
-    const delta = (index - currentIdx) * window.innerHeight;
-    window.scrollBy(0, delta);
-
-    // Unlock after particles have initialized (500ms minimum so user sees loading state)
-    setTimeout(() => {
-      unlockSlide(index);
-    }, 500);
-  }
-
-  function unlockSlide(index) {
-    const slide = sections[index];
-    if (slide) slide.classList.remove("slide-loading");
-    isLoading = false;
-    isNavigating = false;
-  }
+  // Update current section on scroll
+  let scrollTimer = null;
+  window.addEventListener("scroll", function () {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const idx = sectionIndexFromScroll();
+      setCurrentSection(idx);
+    }, 100);
+  }, { passive: true });
 
   // Keyboard navigation: one slide per key press
   window.addEventListener("keydown", function (event) {
@@ -93,7 +72,7 @@
     }
 
     if (nextIndex !== currentIndex) {
-      navigateTo(nextIndex);
+      sections[nextIndex].scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
@@ -101,11 +80,11 @@
   navDots.forEach(function (dot, index) {
     dot.addEventListener("click", function (event) {
       event.preventDefault();
-      navigateTo(index);
+      sections[index].scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
-  // Touch swipe support for slide navigation
+  // Touch swipe support
   let touchStartY = 0;
   let touchStartX = 0;
 
@@ -129,27 +108,13 @@
       if (Math.abs(dy) > 40 && Math.abs(dy) > dx * 1.5) {
         const currentIndex = getCurrentIndex();
         if (dy > 0) {
-          navigateTo(Math.min(currentIndex + 1, sections.length - 1));
+          const next = Math.min(currentIndex + 1, sections.length - 1);
+          if (next !== currentIndex) sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
-          navigateTo(Math.max(currentIndex - 1, 0));
+          const next = Math.max(currentIndex - 1, 0);
+          if (next !== currentIndex) sections[next].scrollIntoView({ behavior: "smooth", block: "start" });
         }
       }
-    },
-    { passive: true }
-  );
-
-  // Scroll handler: update current section based on scroll position
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (isNavigating || isLoading) return;
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const idx = sectionIndexFromScroll();
-        if (idx !== getCurrentIndex()) {
-          navigateTo(idx);
-        }
-      }, 150);
     },
     { passive: true }
   );
@@ -159,128 +124,96 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   // ============================================================
-  // 3D Particle System (Three.js)
+  // 3D Particle System (Three.js) - one per slide
   // ============================================================
 
   const canvases = Array.from(document.querySelectorAll(".particle-canvas"));
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const fields = new Map();
-  let activeField = null;
+  const fieldMap = new Map();
+  const activeFields = new Set();
+  let frameRequested = false;
   let rafId = 0;
 
-  // Project-specific silhouette generators (normalized coordinates -1 to 1)
   const silhouetteGenerators = {
-    0: () => {
-      // Intro: AK monogram circle
+    0: () => { // Intro: AK monogram circle
       const pts = [];
-      const r = 1;
       for (let i = 0; i < 1200; i++) {
         const t = (i / 1200) * Math.PI * 2;
         const noise = (Math.random() - 0.5) * 0.05;
-        pts.push({ x: Math.cos(t) * r * (1 + noise), y: Math.sin(t) * r * (1 + noise), z: (Math.random() - 0.5) * 0.2 });
+        pts.push({ x: Math.cos(t) * (1 + noise), y: Math.sin(t) * (1 + noise), z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    1: () => {
-      // PR-CoPilot: PR / diff hunk shape (bracket + lines)
+    1: () => { // PR-CoPilot
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        if (t < 0.3) {
-          pts.push({ x: -0.8 + t * 0.6 / 0.3, y: 0.6, z: (Math.random() - 0.5) * 0.2 });
-        } else if (t < 0.6) {
-          pts.push({ x: -0.8, y: 0.6 - (t - 0.3) * 1.2 / 0.3, z: (Math.random() - 0.5) * 0.2 });
-        } else {
-          pts.push({ x: -0.2 + (t - 0.6) * 0.8 / 0.4, y: -0.6, z: (Math.random() - 0.5) * 0.2 });
-        }
+        if (t < 0.3) pts.push({ x: -0.8 + t * 2, y: 0.6, z: (Math.random() - 0.5) * 0.2 });
+        else if (t < 0.6) pts.push({ x: -0.8, y: 0.6 - t * 4, z: (Math.random() - 0.5) * 0.2 });
+        else pts.push({ x: -0.2 + t * 2, y: -0.6, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    2: () => {
-      // DX TECHIES: person + detection box
+    2: () => { // DX TECHIES
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        if (t < 0.4) {
-          pts.push({ x: (Math.random() - 0.5) * 0.6, y: -0.8 + t * 1.2 / 0.4, z: (Math.random() - 0.5) * 0.2 });
-        } else if (t < 0.7) {
-          pts.push({ x: -0.5 + (t - 0.4) * 1 / 0.3, y: -0.2, z: (Math.random() - 0.5) * 0.2 });
-          pts.push({ x: 0.5 - (t - 0.4) * 1 / 0.3, y: -0.2, z: (Math.random() - 0.5) * 0.2 });
-        } else {
-          pts.push({ x: (Math.random() - 0.5) * 0.4, y: 0.4 + (t - 0.7) * 0.8 / 0.3, z: (Math.random() - 0.5) * 0.2 });
-        }
+        if (t < 0.4) pts.push({ x: (Math.random() - 0.5) * 1.2, y: -0.8 + t * 3, z: (Math.random() - 0.5) * 0.2 });
+        else if (t < 0.7) pts.push({ x: -0.5 + t * 3.33, y: -0.2, z: (Math.random() - 0.5) * 0.2 });
+        else pts.push({ x: (Math.random() - 0.5) * 0.8, y: 0.4 + t * 2.67, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    3: () => {
-      // StudyOS: open book
+    3: () => { // StudyOS: book
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        if (t < 0.5) {
-          pts.push({ x: -0.8 + t * 1.6 / 0.5, y: -0.5, z: (Math.random() - 0.5) * 0.2 });
-        } else {
-          pts.push({ x: (t - 0.5) * 1.6 / 0.5 - 0.8, y: 0.5, z: (Math.random() - 0.5) * 0.2 });
-        }
+        if (t < 0.5) pts.push({ x: -0.8 + t * 3.2, y: -0.5, z: (Math.random() - 0.5) * 0.2 });
+        else pts.push({ x: (t - 0.5) * 3.2 - 0.8, y: 0.5, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    4: () => {
-      // OverlayAgent: browser window
+    4: () => { // OverlayAgent: browser frame
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        if (t < 0.25) {
-          pts.push({ x: -0.8 + t * 1.6 / 0.25, y: 0.7, z: (Math.random() - 0.5) * 0.2 });
-        } else if (t < 0.5) {
-          pts.push({ x: 0.8, y: 0.7 - (t - 0.25) * 1.4 / 0.25, z: (Math.random() - 0.5) * 0.2 });
-        } else if (t < 0.75) {
-          pts.push({ x: 0.8 - (t - 0.5) * 1.6 / 0.25, y: -0.7, z: (Math.random() - 0.5) * 0.2 });
-        } else {
-          pts.push({ x: -0.8, y: -0.7 + (t - 0.75) * 1.4 / 0.25, z: (Math.random() - 0.5) * 0.2 });
-        }
+        if (t < 0.25) pts.push({ x: -0.8 + t * 6.4, y: 0.7, z: (Math.random() - 0.5) * 0.2 });
+        else if (t < 0.5) pts.push({ x: 0.8, y: 0.7 - t * 5.6, z: (Math.random() - 0.5) * 0.2 });
+        else if (t < 0.75) pts.push({ x: 0.8 - t * 6.4, y: -0.7, z: (Math.random() - 0.5) * 0.2 });
+        else pts.push({ x: -0.8, y: -0.7 + t * 5.6, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    5: () => {
-      // Timberfall: pine tree
+    5: () => { // Timberfall: pine tree
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
         const h = t * 1.4;
-        const w = (1 - t) * 0.9;
-        pts.push({ x: (Math.random() - 0.5) * w * 2, y: -0.7 + h, z: (Math.random() - 0.5) * 0.2 });
+        const w = (1 - t) * 1.8;
+        pts.push({ x: (Math.random() - 0.5) * w, y: -0.7 + h, z: (Math.random() - 0.5) * 0.2 });
       }
       pts.push({ x: 0, y: 0.7, z: 0 });
       return pts;
     },
-    6: () => {
-      // Scaffold-HexaBastion: hexagon
+    6: () => { // Scaffold-HexaBastion: hexagon
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random() * Math.PI * 2;
-        const r = 0.8;
-        pts.push({ x: Math.cos(t) * r, y: Math.sin(t) * r, z: (Math.random() - 0.5) * 0.2 });
+        pts.push({ x: Math.cos(t) * 0.8, y: Math.sin(t) * 0.8, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    7: () => {
-      // Deep Vein: crystal / voxel
+    7: () => { // Deep Vein: crystal
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        if (t < 0.3) {
-          pts.push({ x: -0.4 + t * 0.8 / 0.3, y: -0.6, z: (Math.random() - 0.5) * 0.2 });
-        } else if (t < 0.6) {
-          pts.push({ x: 0.4 - (t - 0.3) * 0.8 / 0.3, y: 0.6, z: (Math.random() - 0.5) * 0.2 });
-        } else {
-          pts.push({ x: (t - 0.6) * 1.6 / 0.4 - 0.8, y: 0, z: (Math.random() - 0.5) * 0.2 });
-        }
+        if (t < 0.3) pts.push({ x: -0.4 + t * 2.67, y: -0.6, z: (Math.random() - 0.5) * 0.2 });
+        else if (t < 0.6) pts.push({ x: 0.4 - t * 2.67, y: 0.6, z: (Math.random() - 0.5) * 0.2 });
+        else pts.push({ x: (t - 0.6) * 4 - 0.8, y: 0, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
-    8: () => {
-      // Tide & Salvage: wave / vessel
+    8: () => { // Tide & Salvage: wave
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
@@ -290,20 +223,16 @@
       }
       return pts;
     },
-    9: () => {
-      // Every Last Grain: corn stalk
+    9: () => { // Every Last Grain: corn stalk
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        pts.push({ x: (Math.random() - 0.5) * 0.4, y: -0.7 + t * 1.4, z: (Math.random() - 0.5) * 0.2 });
+        pts.push({ x: (Math.random() - 0.5) * 0.8, y: -0.7 + t * 1.4, z: (Math.random() - 0.5) * 0.2 });
       }
-      pts.push({ x: 0, y: 0.7, z: 0 });
-      pts.push({ x: -0.3, y: 0.3, z: 0 });
-      pts.push({ x: 0.3, y: 0.3, z: 0 });
+      pts.push({ x: 0, y: 0.7, z: 0 }, { x: -0.3, y: 0.3, z: 0 }, { x: 0.3, y: 0.3, z: 0 });
       return pts;
     },
-    10: () => {
-      // RIFT: blocky worlds (grid)
+    10: () => { // RIFT: blocky grid
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const x = Math.floor(Math.random() * 8) / 7 * 1.6 - 0.8;
@@ -312,18 +241,13 @@
       }
       return pts;
     },
-    11: () => {
-      // Contact: envelope / at symbol
+    11: () => { // Contact: envelope
       const pts = [];
       for (let i = 0; i < 800; i++) {
         const t = Math.random();
-        if (t < 0.4) {
-          pts.push({ x: -0.8 + t * 1.6 / 0.4, y: -0.5, z: (Math.random() - 0.5) * 0.2 });
-        } else if (t < 0.6) {
-          pts.push({ x: 0.8 - (t - 0.4) * 1.6 / 0.2, y: 0.5, z: (Math.random() - 0.5) * 0.2 });
-        } else {
-          pts.push({ x: Math.cos((t - 0.6) * Math.PI * 2 / 0.4) * 0.5, y: Math.sin((t - 0.6) * Math.PI * 2 / 0.4) * 0.3, z: (Math.random() - 0.5) * 0.2 });
-        }
+        if (t < 0.4) pts.push({ x: -0.8 + t * 4, y: -0.5, z: (Math.random() - 0.5) * 0.2 });
+        else if (t < 0.6) pts.push({ x: 0.8 - t * 8, y: 0.5, z: (Math.random() - 0.5) * 0.2 });
+        else pts.push({ x: Math.cos((t - 0.6) * Math.PI * 5) * 0.5, y: Math.sin((t - 0.6) * Math.PI * 5) * 0.3, z: (Math.random() - 0.5) * 0.2 });
       }
       return pts;
     },
@@ -335,19 +259,14 @@
     const generate = silhouetteGenerators[index] || silhouetteGenerators[0];
     const rawPoints = generate();
 
-    // Responsive particle count
     let target = window.innerWidth < 768 ? 600 : 1200;
     if (navigator.connection && navigator.connection.saveData) target = Math.round(target * 0.4);
     target = clamp(target, 300, rawPoints.length);
 
-    // Sample points
     const points = [];
     const step = Math.ceil(rawPoints.length / target);
-    for (let i = 0; i < rawPoints.length; i += step) {
-      points.push(rawPoints[i]);
-    }
+    for (let i = 0; i < rawPoints.length; i += step) points.push(rawPoints[i]);
 
-    // Scale to canvas size
     const scale = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.35;
     const cx = canvas.clientWidth / 2;
     const cy = canvas.clientHeight / 2;
@@ -359,35 +278,21 @@
     const colors = new Float32Array(points.length * 3);
 
     const sectionStyles = getComputedStyle(section);
-    const accent = sectionStyles.getPropertyValue("--accent").trim() || "#ffffff";
-    const ink = sectionStyles.getPropertyValue("--ink").trim() || "#ffffff";
-
-    // Parse accent color
-    const accentColor = new THREE.Color(accent);
-    const inkColor = new THREE.Color(ink);
+    const accentColor = new THREE.Color(sectionStyles.getPropertyValue("--accent").trim() || "#ffffff");
+    const inkColor = new THREE.Color(sectionStyles.getPropertyValue("--ink").trim() || "#ffffff");
 
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
-      const ox = cx + p.x * scale;
-      const oy = cy + p.y * scale;
-      const oz = p.z * scale * 0.5;
-
-      origins[i * 3] = ox;
-      origins[i * 3 + 1] = oy;
-      origins[i * 3 + 2] = oz;
-      positions[i * 3] = ox;
-      positions[i * 3 + 1] = oy;
-      positions[i * 3 + 2] = oz;
-      velocities[i * 3] = 0;
-      velocities[i * 3 + 1] = 0;
-      velocities[i * 3 + 2] = 0;
+      origins[i * 3] = cx + p.x * scale;
+      origins[i * 3 + 1] = cy + p.y * scale;
+      origins[i * 3 + 2] = p.z * scale * 0.5;
+      positions[i * 3] = origins[i * 3];
+      positions[i * 3 + 1] = origins[i * 3 + 1];
+      positions[i * 3 + 2] = origins[i * 3 + 2];
+      velocities[i * 3] = velocities[i * 3 + 1] = velocities[i * 3 + 2] = 0;
       sizes[i] = Math.random() * 2 + 1;
-
-      // Color mix between accent and ink
       const c = new THREE.Color().copy(accentColor).lerp(inkColor, Math.random() * 0.4);
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+      colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
     }
 
     const geometry = new THREE.BufferGeometry();
@@ -395,14 +300,7 @@
     geometry.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
     geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
-    const material = new THREE.PointsMaterial({
-      size: 2,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.9,
-      sizeAttenuation: true,
-    });
-
+    const material = new THREE.PointsMaterial({ size: 2, vertexColors: true, transparent: true, opacity: 0.9, sizeAttenuation: true });
     const scene = new THREE.Scene();
     const pointsMesh = new THREE.Points(geometry, material);
     scene.add(pointsMesh);
@@ -414,35 +312,25 @@
     renderer.setSize(canvas.clientWidth, canvas.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let hasMouse = false;
+    let mouseX = 0, mouseY = 0, hasMouse = false;
 
     function getPointerNorm(x, y) {
       const rect = canvas.getBoundingClientRect();
-      const nx = ((x - rect.left) / rect.width) * 2 - 1;
-      const ny = -((y - rect.top) / rect.height) * 2 + 1;
-      return { x: nx, y: ny };
+      return { x: ((x - rect.left) / rect.width) * 2 - 1, y: -((y - rect.top) / rect.height) * 2 + 1 };
     }
 
     canvas.addEventListener("pointermove", (e) => {
       if (reduceMotionQuery.matches) return;
       const n = getPointerNorm(e.clientX, e.clientY);
-      mouseX = n.x;
-      mouseY = n.y;
-      hasMouse = true;
+      mouseX = n.x; mouseY = n.y; hasMouse = true;
     }, { passive: true });
 
-    canvas.addEventListener("pointerleave", () => {
-      hasMouse = false;
-    }, { passive: true });
+    canvas.addEventListener("pointerleave", () => { hasMouse = false; }, { passive: true });
 
     canvas.addEventListener("pointerdown", (e) => {
       if (reduceMotionQuery.matches) return;
       const n = getPointerNorm(e.clientX, e.clientY);
-      mouseX = n.x;
-      mouseY = n.y;
-      hasMouse = true;
+      mouseX = n.x; mouseY = n.y; hasMouse = true;
       applyScatter(n.x, n.y, 0.12);
     }, { passive: true });
 
@@ -478,151 +366,83 @@
         positions[i * 3] = origins[i * 3];
         positions[i * 3 + 1] = origins[i * 3 + 1];
         positions[i * 3 + 2] = origins[i * 3 + 2];
-        velocities[i * 3] = 0;
-        velocities[i * 3 + 1] = 0;
-        velocities[i * 3 + 2] = 0;
+        velocities[i * 3] = velocities[i * 3 + 1] = velocities[i * 3 + 2] = 0;
       }
     }
 
     function setReduced(reduced) {
-      if (reduced) {
-        material.opacity = 0.4;
-        material.size = 1;
-        hasMouse = false;
-      } else {
-        material.opacity = 0.9;
-        material.size = 2;
-      }
+      if (reduced) { material.opacity = 0.4; material.size = 1; hasMouse = false; }
+      else { material.opacity = 0.9; material.size = 2; }
     }
 
     return {
-      scene,
-      camera,
-      renderer,
-      geometry,
-      material,
-      positions,
-      origins,
-      velocities,
-      sizes,
-      pointsCount: points.length,
-      scale,
-      cx,
-      cy,
-      mouseX: () => mouseX,
-      mouseY: () => mouseY,
-      hasMouse: () => hasMouse,
-      applyScatter,
-      scatterAll,
-      reset,
-      setReduced,
+      scene, camera, renderer, geometry, material, positions, origins, velocities, sizes,
+      pointsCount: points.length, mouseX: () => mouseX, mouseY: () => mouseY, hasMouse: () => hasMouse,
+      applyScatter, scatterAll, reset, setReduced,
       update(dt) {
-        const gravity = 900;
-        const stiffness = 45;
-        const damping = 8;
+        const gravity = 900, stiffness = 45, damping = 8;
         let active = 0;
-
         for (let i = 0; i < points.length; i++) {
           const dx = origins[i * 3] - positions[i * 3];
           const dy = origins[i * 3 + 1] - positions[i * 3 + 1];
           const dz = origins[i * 3 + 2] - positions[i * 3 + 2];
-
-          // Spring toward origin
           velocities[i * 3] += dx * stiffness * dt;
           velocities[i * 3 + 1] += dy * stiffness * dt;
           velocities[i * 3 + 2] += dz * stiffness * dt;
-
-          // Gravity
           velocities[i * 3 + 1] += gravity * dt;
-
-          // Damping
           velocities[i * 3] *= 1 - damping * dt;
           velocities[i * 3 + 1] *= 1 - damping * dt;
           velocities[i * 3 + 2] *= 1 - damping * dt;
-
-          // Apply
           positions[i * 3] += velocities[i * 3] * dt;
           positions[i * 3 + 1] += velocities[i * 3 + 1] * dt;
           positions[i * 3 + 2] += velocities[i * 3 + 2] * dt;
-
-          const moveDist = Math.sqrt(
-            (positions[i * 3] - origins[i * 3]) ** 2 +
-            (positions[i * 3 + 1] - origins[i * 3 + 1]) ** 2 +
-            (positions[i * 3 + 2] - origins[i * 3 + 2]) ** 2
-          );
-
+          const moveDist = Math.sqrt((positions[i * 3] - origins[i * 3]) ** 2 + (positions[i * 3 + 1] - origins[i * 3 + 1]) ** 2 + (positions[i * 3 + 2] - origins[i * 3 + 2]) ** 2);
           if (moveDist < 0.5 && Math.abs(velocities[i * 3]) + Math.abs(velocities[i * 3 + 1]) < 2) {
             positions[i * 3] = origins[i * 3];
             positions[i * 3 + 1] = origins[i * 3 + 1];
             positions[i * 3 + 2] = origins[i * 3 + 2];
-            velocities[i * 3] = 0;
-            velocities[i * 3 + 1] = 0;
-            velocities[i * 3 + 2] = 0;
-          } else {
-            active++;
-          }
+            velocities[i * 3] = velocities[i * 3 + 1] = velocities[i * 3 + 2] = 0;
+          } else active++;
         }
-
         geometry.attributes.position.needsUpdate = true;
         return active > 0;
       },
-      draw() {
-        renderer.render(scene, camera);
-      },
+      draw() { renderer.render(scene, camera); },
       resize() {
         const rect = canvas.getBoundingClientRect();
         camera.aspect = rect.width / rect.height;
         camera.updateProjectionMatrix();
         renderer.setSize(rect.width, rect.height);
       },
-      destroy() {
-        renderer.dispose();
-        geometry.dispose();
-        material.dispose();
-      },
+      destroy() { renderer.dispose(); geometry.dispose(); material.dispose(); },
     };
   }
 
-  // Create fields lazily when slide becomes visible
-  const fieldMap = new Map();
-
   function getField(canvas) {
-    if (!fieldMap.has(canvas)) {
-      fieldMap.set(canvas, createField(canvas));
-    }
+    if (!fieldMap.has(canvas)) fieldMap.set(canvas, createField(canvas));
     return fieldMap.get(canvas);
   }
 
   function activateField(canvas) {
     const field = getField(canvas);
-    activeField = field;
+    activeFields.add(field);
     field.setReduced(reduceMotionQuery.matches);
-    field.resize(); // Ensure canvas is properly sized when activated
-    if (reduceMotionQuery.matches) {
-      field.reset();
-      field.draw();
-    } else {
-      field.draw();
-      if (field.pointsCount > 0) requestFieldFrame();
-    }
-    // Slide unlock is handled by navigateTo's timeout; particles render in background
+    field.resize();
+    if (reduceMotionQuery.matches) { field.reset(); field.draw(); }
+    else { field.draw(); if (field.pointsCount > 0) requestFrame(); }
   }
 
   function deactivateField(canvas) {
     const field = fieldMap.get(canvas);
-    if (field && field === activeField) {
-      activeField = null;
-      if (!reduceMotionQuery.matches) cancelFieldFrame();
-    }
+    if (field) activeFields.delete(field);
   }
 
-  let frameRequested = false;
-  function requestFieldFrame() {
-    if (frameRequested || !activeField) return;
+  function requestFrame() {
+    if (frameRequested) return;
     frameRequested = true;
     rafId = requestAnimationFrame(tick);
   }
-  function cancelFieldFrame() {
+  function cancelFrame() {
     frameRequested = false;
     if (rafId) cancelAnimationFrame(rafId);
     rafId = 0;
@@ -632,30 +452,22 @@
   function tick(now) {
     const dt = Math.min((now - lastTime) / 1000 || 1 / 60, 1 / 30);
     lastTime = now;
-
-    if (activeField) {
-      const stillActive = activeField.update(dt);
-      activeField.draw();
-      if (!stillActive && !activeField.hasMouse()) {
-        cancelFieldFrame();
-      } else {
-        requestFieldFrame();
-      }
-    } else {
-      cancelFieldFrame();
+    let anyActive = false;
+    for (const field of activeFields) {
+      const stillActive = field.update(dt);
+      field.draw();
+      if (stillActive || field.hasMouse()) anyActive = true;
     }
+    if (anyActive) requestFrame(); else cancelFrame();
   }
 
-  // IntersectionObserver: activate particle field on visible slide
+  // IntersectionObserver: activate particles on visible slide
   if ("IntersectionObserver" in window) {
     const canvasObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const canvas = entry.target;
-        if (entry.isIntersecting) {
-          activateField(canvas);
-        } else {
-          deactivateField(canvas);
-        }
+        if (entry.isIntersecting) activateField(canvas);
+        else deactivateField(canvas);
       }
     }, { rootMargin: "100px 0px" });
     canvases.forEach((c) => canvasObserver.observe(c));
@@ -663,55 +475,22 @@
     canvases.forEach((c) => activateField(c));
   }
 
-  // contentvisibilityautostatechange: pause/resume Three.js when browser skips off-screen content
-  canvases.forEach((canvas) => {
-    canvas.addEventListener("contentvisibilityautostatechange", (event) => {
-      const field = fieldMap.get(canvas);
-      if (!field) return;
-      if (event.skipped) {
-        if (field === activeField) {
-          activeField = null;
-          cancelFieldFrame();
-        }
-      } else {
-        if (reduceMotionQuery.matches) {
-          field.reset();
-          field.draw();
-        } else {
-          field.draw();
-          if (field.pointsCount > 0) requestFieldFrame();
-          activeField = field;
-        }
-      }
-    });
-  });
-
   // Resize handlers
   window.addEventListener("resize", () => {
-    canvases.forEach((c) => {
-      const field = fieldMap.get(c);
-      if (field) field.resize();
-    });
+    canvases.forEach((c) => { const f = fieldMap.get(c); if (f) f.resize(); });
   });
 
   // Reduced motion handler
   reduceMotionQuery.addEventListener("change", (e) => {
     canvases.forEach((c) => {
-      const field = fieldMap.get(c);
-      if (field) field.setReduced(e.matches);
+      const f = fieldMap.get(c);
+      if (f) f.setReduced(e.matches);
     });
     if (e.matches) {
-      cancelFieldFrame();
-      canvases.forEach((c) => {
-        const field = fieldMap.get(c);
-        if (field) field.reset();
-        field.draw();
-      });
+      cancelFrame();
+      canvases.forEach((c) => { const f = fieldMap.get(c); if (f) { f.reset(); f.draw(); } });
     } else {
-      canvases.forEach((c) => {
-        const field = fieldMap.get(c);
-        if (field) field.draw();
-      });
+      canvases.forEach((c) => { const f = fieldMap.get(c); if (f) f.draw(); });
     }
   });
 })();

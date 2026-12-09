@@ -21,6 +21,7 @@ html {
   scroll-behavior: auto;
   overflow-x: hidden;
   overflow-y: auto;
+  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -157,12 +158,12 @@ textarea {
 
 .nav-dot {
   display: block;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
   background: rgb(255 255 255 / 30%);
   border: none;
-  padding: 0.25rem;
+  padding: 0;
   margin: 0;
   cursor: pointer;
   transition: background-color 200ms ease, transform 200ms ease;
@@ -217,9 +218,28 @@ textarea {
   color: var(--ink, var(--paper-ink));
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  /* Progressive enhancement: content-visibility defers rendering for off-screen slides */
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 90vh;
+}
+
+.slide-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  contain: layout style;
+}
+
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* Green-to-white transition band at bottom of each slide */
@@ -235,38 +255,8 @@ textarea {
   pointer-events: none;
 }
 
-/* Scroll-driven entry/exit animations — progressive enhancement */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .slide.section--current .slide-content {
-      animation:
-        slideRise auto linear backwards,
-        slideFall auto linear forwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 50%, exit 50% exit 100%;
-    }
+/* ---------- Slide animation ---------- */
 
-    @keyframes slideRise {
-      from {
-        transform: translateY(60px);
-        opacity: 0;
-      }
-      to {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    @keyframes slideFall {
-      to {
-        transform: translateY(-40px);
-        opacity: 0;
-      }
-    }
-  }
-}
-
-/* Fallback: JS-driven rise/fall for browsers without scroll-driven animation support */
 .slide-content {
   position: relative;
   width: min(1120px, 92%);
@@ -281,8 +271,6 @@ textarea {
   transition:
     transform var(--slide-duration) var(--ease-out),
     opacity var(--slide-duration) var(--ease-out);
-  /* Content stays hidden while slide is loading */
-  opacity: 0;
 }
 
 .slide:not(.section--current) .slide-content {
@@ -292,22 +280,6 @@ textarea {
 
 .slide.section--current .slide-content {
   transform: none;
-  opacity: 1;
-}
-
-/* Loading state: hide content until particles are ready */
-.slide-loading .slide-content {
-  opacity: 0 !important;
-  transform: translateY(60px) !important;
-  transition: none !important;
-}
-
-.slide-loading .particle-canvas {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.slide:not(.slide-loading) .particle-canvas {
   opacity: 1;
 }
 
@@ -326,30 +298,6 @@ textarea {
   }
 }
 
-.slide-inner {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* Establish containing block for absolutely positioned particles */
-  contain: layout style;
-}
-
-.particle-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: crosshair;
-  touch-action: pan-y;
-  z-index: 1;
-  /* Fix particles behind content, covering full slide */
-  pointer-events: none;
-}
-
 /* ---------- Section typography ---------- */
 
 .kicker {
@@ -361,8 +309,8 @@ textarea {
   text-transform: uppercase;
 }
 
-.section h1,
-.section h2 {
+.slide h1,
+.slide h2 {
   margin: 0 0 1.25rem;
   font-family: var(--display-font);
   font-weight: 800;
@@ -371,11 +319,11 @@ textarea {
   text-wrap: balance;
 }
 
-.section h1 {
+.slide h1 {
   font-size: clamp(3rem, 9vw, 7rem);
 }
 
-.section h2 {
+.slide h2 {
   font-size: clamp(2.4rem, 6vw, 4.2rem);
 }
 
@@ -589,11 +537,11 @@ textarea {
     padding: 0.35rem 0.6rem;
   }
 
-  .section h1 {
+  .slide h1 {
     font-size: clamp(2.4rem, 15vw, 4rem);
   }
 
-  .section h2 {
+  .slide h2 {
     font-size: clamp(1.9rem, 10vw, 3rem);
   }
 }
@@ -622,11 +570,11 @@ textarea {
     padding: 1rem var(--page-padding);
   }
 
-  .section h1 {
+  .slide h1 {
     font-size: clamp(2rem, 18vw, 3rem);
   }
 
-  .section h2 {
+  .slide h2 {
     font-size: clamp(1.6rem, 12vw, 2.4rem);
   }
 
@@ -666,7 +614,7 @@ textarea {
 }
 
 @media (forced-colors: active) {
-  .section {
+  .slide {
     border-bottom: 1px solid CanvasText;
   }
 
