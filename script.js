@@ -14,8 +14,17 @@
   }
 
   function sectionIndexFromScroll() {
-    const vh = window.innerHeight || 1;
-    return clamp(Math.round(window.scrollY / vh), 0, sections.length - 1);
+    var scrollY = window.scrollY;
+    var closestIndex = 0;
+    var minDist = Infinity;
+    sections.forEach(function(sec, i) {
+      var dist = Math.abs(sec.offsetTop - scrollY);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIndex = i;
+      }
+    });
+    return closestIndex;
   }
 
   function setCurrentSection(index) {
